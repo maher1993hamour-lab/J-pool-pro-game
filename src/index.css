@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #070b16;
+  --color-navy-900: #0b1120;
+  --color-navy-850: #10182b;
+  --color-navy-800: #151f32;
+  --color-navy-700: #1c2942;
+  --color-navy-600: #263554;
+  --color-gold-500: #d97706;
+  --color-gold-400: #f59e0b;
+  --color-gold-300: #fbbf24;
+  --color-cyan-500: #0ea5e9;
+  --color-cyan-400: #38bdf8;
+  --color-cyan-300: #7dd3fc;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0b1120;
+  --bg-rail: #0f172a;
+  --bg-surface: #151f32;
+  --bg-elevated: #1b2840;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text-primary: #f8fafc;
+  --text-secondary: #9fb0c9;
+  --text-muted: #7084a3;
+  --accent-gold: #f59e0b;
+  --accent-cyan: #38bdf8;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Smooth single-touch vertical scrolling on mobile & tablet without nested scroll locks */
+html:not(.juzoor-fs-lock),
+body:not(.juzoor-fs-lock) {
+  height: auto;
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+html:not(.juzoor-fs-lock) #root {
+  height: auto;
+  touch-action: pan-y;
+}
+
+html:not(.juzoor-fs-lock) main,
+html:not(.juzoor-fs-lock) main > div.overflow-y-auto {
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+  overflow-x: clip !important;
+  touch-action: pan-y;
+}
+
+html:not(.juzoor-fs-lock) header[data-app-header="true"],
+html:not(.juzoor-fs-lock) nav,
+html:not(.juzoor-fs-lock) aside,
+html:not(.juzoor-fs-lock) footer[data-site-footer="true"],
+html:not(.juzoor-fs-lock) main section,
+html:not(.juzoor-fs-lock) main article,
+html:not(.juzoor-fs-lock) main .group,
+html:not(.juzoor-fs-lock) main a,
+html:not(.juzoor-fs-lock) nav button,
+html:not(.juzoor-fs-lock) nav a,
+html:not(.juzoor-fs-lock) aside button,
+html:not(.juzoor-fs-lock) aside a,
+html:not(.juzoor-fs-lock) .juzoor-seo-guide-card,
+[data-juzoor-fs-root="true"]:not(.juzoor-fs-active),
+main div.w-full.touch-none:not(.juzoor-fs-active) {
+  touch-action: pan-y;
+}
+
+/* Restrict touch-action: none and overscroll-behavior: none strictly to the interactive game <canvas> */
+canvas {
+  touch-action: none !important;
+  overscroll-behavior: none;
+}
+
+html[lang="ar"] body {
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+html[lang="en"] body {
+  font-family: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark-navy scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.32);
+}
+
+/* Smooth fade-in and credit delta animation */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes creditFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.animate-soft-reveal {
+  animation: softReveal 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-credit-float {
+  animation: creditFloat 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes juiceShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 2px); }
+  40% { transform: translate(6px, -2px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+
+@keyframes juicePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  55% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes feverGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.35), 0 0 22px rgba(249, 115, 22, 0.25); }
+  50% { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.48), 0 0 34px rgba(249, 115, 22, 0.45); }
+}
+
+.animate-juice-shake {
+  animation: juiceShake 260ms ease-in-out;
+}
+
+.animate-juice-pop {
+  animation: juicePop 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fever-glow {
+  animation: feverGlow 1100ms ease-in-out infinite;
+}
+
+@keyframes crystalBallRollDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-145px) scale(0.84) rotate(-540deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.03) rotate(12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes royalBannerReveal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.88);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  84% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -54%) scale(0.96);
+  }
+}
+
+.animate-royal-banner {
+  animation: royalBannerReveal 2000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Flip Flashcards for Language Academy Vocabulary Vault */
+.vault-perspective {
+  perspective: 1200px;
+}
+
+.vault-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vault-card-flipped {
+  transform: rotateY(180deg);
+}
+
+.vault-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.vault-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Unified Fullscreen & Safe-Area Utilities for all games (iOS Safari Full-Viewport Mode) */
+.juzoor-fs-active {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100 !important;
+  width: 100% !important;
+  height: 100svh;
+  height: 100dvh !important;
+  max-width: 100% !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  border-width: 0 !important;
+  overscroll-behavior: none;
+}
+
+.juzoor-fs-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.juzoor-fs-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.juzoor-fs-safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.juzoor-fs-safe-all {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+html.juzoor-fs-lock,
+body.juzoor-fs-lock {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none;
+  height: 100dvh !important;
+}
+
+html.juzoor-fs-lock .overflow-y-auto,
+body.juzoor-fs-lock .overflow-y-auto {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+html.juzoor-fs-lock header[data-app-header="true"],
+body.juzoor-fs-lock header[data-app-header="true"],
+html.juzoor-fs-lock .juzoor-seo-guide-card,
+body.juzoor-fs-lock .juzoor-seo-guide-card,
+html.juzoor-fs-lock footer[data-site-footer="true"],
+body.juzoor-fs-lock footer[data-site-footer="true"] {
+  display: none !important;
+}
+
+html.juzoor-fs-lock main,
+body.juzoor-fs-lock main {
+  overflow: visible !important;
+}
+
+html.juzoor-fs-lock .juzoor-studio-wrapper,
+body.juzoor-fs-lock .juzoor-studio-wrapper {
+  filter: none !important;
+  transform: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-reveal,
+  .animate-credit-float,
+  .animate-juice-shake,
+  .animate-juice-pop,
+  .animate-fever-glow {
+    animation: none;
+  }
+  .vault-card-inner {
+    transition: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

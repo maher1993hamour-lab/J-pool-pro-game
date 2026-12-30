@@ -1,0 +1,525 @@
+import type {
+  CardGameCatalogItem,
+  CardGameId,
+  SyrianTrexContractInfo,
+  TarneebVariant,
+  TarneebVariantInfo,
+} from './types.ts';
+
+export const TARNEEB_VARIANTS: TarneebVariantInfo[] = [
+  {
+    id: 'classic',
+    seoPath: '/games/tarneeb',
+    nameAr: 'الطرنيب التقليدي',
+    nameEn: 'Classic Tarneeb',
+    playersAr: '4 لاعبين (فريقان) · 52 ورقة',
+    playersEn: '4 Players (2 Teams) · 52 Cards',
+    targetScore: 31,
+    dealDirection: 'cw',
+    biddingType: 'team_7_13',
+    supportsDouble: false,
+    supportsRedouble: false,
+    forcedDealerSeven: false,
+    weakHandRedeal: false,
+    summaryAr:
+      'النسخة الشامية الكلاسيكية بفرق متقابلة: المزايدة من 7 إلى 13 (أو كابوت)، والفريق الفائز بالطلب يسجّل عدد لطوشه الفعلية حتى 31 نقطة.',
+    summaryEn:
+      'Traditional 2-team partnership Tarneeb: bid 7–13 (or Kaboot), making team scores actual tricks won toward 31 points.',
+    rulesAr: [
+      'أربعة لاعبين في فريقين متقابلين (أنت وشريكك مقابل فريق الكمبيوتر/الخصوم).',
+      'تُوزّع 52 ورقة كاملة (13 ورقة لكل لاعب) بدون جوكر، ويدور اللعب مع عقارب الساعة.',
+      'تبدأ المزايدة من 7 لطوش وتصل إلى 13 (كابوت). إذا مرّر الجميع دون طلب يُعاد التوزيع.',
+      'الفائز بأعلى طلب يختار نوع الطرنيب (الحكم)، ويجب متابعة النوع المطلوب في كل لطشة.',
+    ],
+    rulesEn: [
+      'Four players in two opposite partnerships (North-South vs East-West).',
+      'Full 52-card deck dealt evenly (13 cards each), clockwise turn rotation.',
+      'Single-round bidding from 7 to 13 (Kaboot). If all 4 pass, the hand is redealt.',
+      'Highest bidder names the Trump suit (Tarneeb); players must follow led suit when able.',
+    ],
+  },
+  {
+    id: 'syrian',
+    seoPath: '/games/tarneeb-syrian',
+    nameAr: 'الطرنيب السوري (41)',
+    nameEn: 'Syrian Tarneeb (41)',
+    playersAr: '4 لاعبين (نقاط فردية) · 52 ورقة',
+    playersEn: '4 Players (Individual 41) · 52 Cards',
+    targetScore: 41,
+    dealDirection: 'ccw',
+    biddingType: 'individual_41',
+    supportsDouble: false,
+    supportsRedouble: false,
+    forcedDealerSeven: false,
+    weakHandRedeal: false,
+    summaryAr:
+      'طرنيب 41 السوري الشهير: يطلب كل لاعب عدد لطوشه فردياً (من 2 إلى 13) بشرط أن يكون مجموع طلبات الطاولة 11 لطشة على الأقل، وأعلى طالب يختار الطرنيب.',
+    summaryEn:
+      'Authentic Syrian 41 rules: every player bids individually (2–13 tricks), table total must reach at least 11, and the highest bidder sets Trump.',
+    rulesAr: [
+      '4 لاعبين بحساب نقاط فردي لكل لاعب حتى 41 نقطة (توزيع ولعب عكس عقارب الساعة).',
+      'لا يوجد تمرير في المزايدة: كل لاعب يطلب بين 2 و13 لطشة.',
+      'يجب أن يكون مجموع الطلبات الأربعة 11 لطشة على الأقل (أو 12 إذا وصل أحد اللاعبين إلى 30+ نقطة)، وإلا تُكسر الورقة ويُعاد التوزيع.',
+      'أعلى طالب يحدد نوع الطرنيب. من يحقق طلبه ينال +طلبه، ومن يفشل يخسر -طلبه دون احتساب أكلات زائدة.',
+    ],
+    rulesEn: [
+      '4 individual players racing to 41 points with counter-clockwise deal and play.',
+      'Every player must place a personal trick bid between 2 and 13 (no passing).',
+      'Sum of all 4 bids must be at least 11 (12 once any player has 30+ points), otherwise cards are redealt.',
+      'Highest bidder picks Trump. Meeting your bid scores +bid; failing deducts -bid.',
+    ],
+  },
+  {
+    id: 'egyptian',
+    seoPath: '/games/tarneeb-egyptian',
+    nameAr: 'الطرنيب المصري',
+    nameEn: 'Egyptian Tarneeb',
+    playersAr: '4 لاعبين (فريقان + كونترا) · 52 ورقة',
+    playersEn: '4 Players (2 Teams + Double) · 52 Cards',
+    targetScore: 61,
+    dealDirection: 'cw',
+    biddingType: 'team_7_13',
+    supportsDouble: true,
+    supportsRedouble: true,
+    forcedDealerSeven: false,
+    weakHandRedeal: false,
+    summaryAr:
+      'النسخة المصرية التنافسية حتى 61 نقطة مع مرحلة كونترا (Double ×2) وريكو (Redouble ×4) بعد تحديد الحكم لمضاعفة رهانات النقاط.',
+    summaryEn:
+      'Egyptian 61-point partnership Tarneeb featuring Contre (Double ×2) and Redouble (×4) declarations after Trump is chosen.',
+    rulesAr: [
+      '4 لاعبين في فريقين متقابلين مع 52 ورقة وهدف الفوز عند 61 نقطة.',
+      'تبدأ المزايدة من 7 وحتى 13، والفائز يعلن نوع الطرنيب.',
+      'بعد اختيار الطرنيب يمكن للفريق المدافع إعلان كونترا (×2)، ويحق لفريق الطلب الرد بـ ريكو (×4).',
+      'تحقيق الطلب يمنح نقاط اللطوش مضروبة بمعامل الكونترا، والفشل يخصم قيمة الطلب مضروبة مع منح المدافعين أكلاتهم.',
+    ],
+    rulesEn: [
+      '4 players in 2 partnerships with a 52-card deck racing to 61 points.',
+      'Bidding starts at 7 up to 13, and the winner chooses the Trump suit.',
+      'After Trump is declared, defenders may call Contre (×2) and bidders may Redouble (×4).',
+      'Making the contract scores tricks multiplied by the active stake; failing deducts doubled bid and awards defenders their tricks.',
+    ],
+  },
+  {
+    id: 'jordanian',
+    seoPath: '/games/tarneeb-jordanian',
+    nameAr: 'الطرنيب الأردني',
+    nameEn: 'Jordanian Tarneeb',
+    playersAr: '4 لاعبين (كسر ورق + طلبات عالية) · 52 ورقة',
+    playersEn: '4 Players (Weak-Hand Redeal + High Bids) · 52 Cards',
+    targetScore: 61,
+    dealDirection: 'ccw',
+    biddingType: 'team_7_13',
+    supportsDouble: false,
+    supportsRedouble: false,
+    forcedDealerSeven: false,
+    weakHandRedeal: true,
+    summaryAr:
+      'الطرنيب الأردني إلى 61 نقطة: يدعم قاعدة كسر الورق عند ضعف اليد (أقل من 4 نقاط صور)، واللعب عكس عقارب الساعة، ومضاعفة نقاط ومخاطر طلبات 10 فأعلى والكابوت.',
+    summaryEn:
+      'Jordanian 61-point Tarneeb with weak-hand redeal rule (<4 court points), counter-clockwise play, and high-stakes 10+ & Kaboot scoring.',
+    rulesAr: [
+      '4 لاعبين في فريقين متقابلين (52 ورقة، دوران عكس عقارب الساعة، الهدف 61 نقطة).',
+      'قاعدة كسر الورق: قبل المزايدة، إذا حمل لاعب يداً ضعيفة جداً (أقل من 4 نقاط صور: A=4, K=3, Q=2, J=1) تُكسر التوزيعة وتُعاد فوراً.',
+      'المزايدة من 7 إلى 13. الطلبات العالية (10 إلى 12) تمنح مكافأة مضاعفة إذا أُخذت مع خسارة مضاعفة (-2× الطلب) عند الفشل.',
+      'الكابوت (13 لطشة) يمنح +26 نقطة عند تحقيقه ويخصم -26 نقطة إذا ضاع.',
+    ],
+    rulesEn: [
+      '4 players in 2 teams (52 cards, counter-clockwise turn order, target 61 points).',
+      'Weak-Hand Redeal: before bidding, any hand with under 4 honor points (A=4, K=3, Q=2, J=1) triggers an automatic redeal.',
+      'Bidding 7–13. High contracts (10–12) carry double bonus/penalty stakes (-2× bid if broken).',
+      'Kaboot (all 13 tricks) awards +26 points on success or penalizes -26 points on failure.',
+    ],
+  },
+  {
+    id: 'saudi',
+    seoPath: '/games/tarneeb-saudi',
+    nameAr: 'الطرنيب السعودي',
+    nameEn: 'Saudi Tarneeb',
+    playersAr: '4 لاعبين (إلزام الموزع + تدبيل) · 52 ورقة',
+    playersEn: '4 Players (Forced 7 + Double) · 52 Cards',
+    targetScore: 31,
+    dealDirection: 'ccw',
+    biddingType: 'team_7_13',
+    supportsDouble: true,
+    supportsRedouble: false,
+    forcedDealerSeven: true,
+    weakHandRedeal: false,
+    summaryAr:
+      'الطرنيب السعودي بدوران عكس عقارب الساعة: إذا قال أول ثلاثة لاعبين «بس» يُلزم الموزّع بطلب 7، مع دعم التدبيل واحتساب قيمة الطلب المعلنة بدقة عند النجاح.',
+    summaryEn:
+      'Saudi counter-clockwise Tarneeb: if the first 3 players pass, the Dealer is forced to bid 7; supports Double and strict bid-value scoring.',
+    rulesAr: [
+      '4 لاعبين في فريقين، 52 ورقة، واللعب والتوزيع عكس عقارب الساعة، حتى 31 نقطة.',
+      'إلزام الموزّع: إذا مرّر اللاعبون الثلاثة الأوائل، يُلزم الموزّع بأخذ الطلب على 7 واختيار الحكم.',
+      'يدعم التدبيل (×2) من الفريق المدافع قبل رمي أول ورقة.',
+      'الحساب الصارم: عند النجاح يسجّل الفريق الطالب قيمة طلبه المعلن فقط (×2 مع التدبيل) دون أكلات إضافية.',
+    ],
+    rulesEn: [
+      '4 players in 2 teams, 52 cards, counter-clockwise play to 31 points.',
+      'Forced Dealer 7: if the first three seats pass, the dealer is obligated to bid 7 and choose Trump.',
+      'Defenders may declare Double (×2) before the opening lead.',
+      'Strict Bid Scoring: successful bidders score their exact bid value (×2 if doubled) rather than overtricks.',
+    ],
+  },
+];
+
+export const SYRIAN_TREX_CONTRACTS: SyrianTrexContractInfo[] = [
+  {
+    id: 'lutoosh',
+    nameAr: 'لطوش',
+    nameEn: 'Lutoosh (Tricks)',
+    pointsLabelAr: '-15 لكل لطشة',
+    pointsLabelEn: '-15 per trick',
+    descriptionAr: 'تجنّب أخذ أي لطشة! كل لطشة يفوز بها اللاعب تُخصم منه 15 نقطة (المجموع -195).',
+    descriptionEn: 'Avoid winning tricks! Every trick captured deducts 15 points (-195 total).',
+  },
+  {
+    id: 'dinari',
+    nameAr: 'ديناري',
+    nameEn: 'Dinari (Diamonds)',
+    pointsLabelAr: '-10 لكل ديناري',
+    pointsLabelEn: '-10 per ♦',
+    descriptionAr: 'كل ورقة من نوع الديناري (♦) تأخذها في لطوشك تخصم 10 نقاط (13 ورقة = -130).',
+    descriptionEn: 'Every Diamond (♦) captured in your tricks deducts 10 points (-130 total).',
+  },
+  {
+    id: 'banat',
+    nameAr: 'بنات',
+    nameEn: 'Banat (Queens)',
+    pointsLabelAr: '-25 لكل بنت (تدبيل -50)',
+    pointsLabelEn: '-25 per Q (Doubled -50)',
+    descriptionAr:
+      'كل بنت (Q) تُحسب -25 نقطة. يمكن لحامل البنت تدبيلها قبل اللعب فتصبح -50 على آخذها و+25 لمن دبّلها إذا أخذها غيره.',
+    descriptionEn:
+      'Each Queen (Q) deducts 25 points. Holding a Queen lets you Double it before play: -50 to the capturer, +25 to the doubler if avoided.',
+  },
+  {
+    id: 'sheikh_kibbeh',
+    nameAr: 'شيخ الكبة',
+    nameEn: 'Sheikh Al-Kibbeh (K♥)',
+    pointsLabelAr: '-75 (تدبيل -150)',
+    pointsLabelEn: '-75 (Doubled -150)',
+    descriptionAr:
+      'أخذ ملك الكبة (K♥) يخصم 75 نقطة. يمكن لحامله تدبيله قبل البداية ليصبح -150 و+75 للحامل إذا تخلص منه لغيره.',
+    descriptionEn:
+      'Capturing the King of Hearts (K♥) costs 75 points. Its holder may Double it to -150 (+75 bonus if passed to another player).',
+  },
+  {
+    id: 'trex',
+    nameAr: 'تركس',
+    nameEn: 'Trex (Shedding)',
+    pointsLabelAr: '+200 / +150 / +100 / +50',
+    pointsLabelEn: '+200 / +150 / +100 / +50',
+    descriptionAr:
+      'العقد الإيجابي الوحيد! تبدأ بتنزيل الأولاد (J) ثم البناء صعوداً حتى A ونزولاً حتى 2 في كل نوع. الأول +200 والرابع +50.',
+    descriptionEn:
+      'The positive shedding contract! Open with any Jack (J), build up to Ace and down to 2 by suit. First out wins +200.',
+  },
+];
+
+export const CARD_GAMES_CATALOG: CardGameCatalogItem[] = [
+  {
+    id: 'solitaire',
+    seoPath: '/games/solitaire',
+    titleAr: 'سوليتير الكلاسيكية',
+    titleEn: 'Klondike Solitaire',
+    subtitleAr: 'رتّب الأوراق بالتسلسل والألوان حتى القمم الأربع',
+    subtitleEn: 'Build alternating tableau runs and complete all four suit foundations',
+    playersLabelAr: 'لاعب واحد + سباق توزيعة أونلاين',
+    playersLabelEn: '1 Player + Seeded Race',
+    deckLabelAr: '52 ورقة · سحب 1 أو 3',
+    deckLabelEn: '52 Cards · Draw 1 or 3',
+    supportsOnline: false,
+    supportsBot: false,
+    accentHex: '#10b981',
+    rulesAr: [
+      'اختر وضع سحب ورقة واحدة أو سحب 3 أوراق من المخزون.',
+      'رتّب الأعمدة السبعة تنازلياً بألوان متناوبة (أحمر على أسود والعكس).',
+      'انقل الأوراق إلى القمم الأربع بدءاً من الآص (A) صعوداً حتى الشايب (K) بنفس النوع.',
+      'الخانة الفارغة في الأعمدة تقبل الشايب (K) أو سلسلة تبدأ به.',
+    ],
+    rulesEn: [
+      'Choose Draw 1 or Draw 3 mode from the Stock pile.',
+      'Stack cards in the 7 tableau columns in descending rank with alternating colors.',
+      'Build the 4 Foundations upward by suit from Ace (A) to King (K).',
+      'Empty tableau columns can only be filled by a King or a sequence starting with a King.',
+    ],
+    scoringAr: [
+      '+10 لنقل ورقة إلى الأساس (Foundation).',
+      '+5 لكشف ورقة مقلوبة أو النقل من السحب إلى الأعمدة.',
+      'الإنهاء السريع بأقل حركات يمنح مكافأة الترتيب.',
+    ],
+    scoringEn: [
+      '+10 points per card moved to Foundation.',
+      '+5 points for flipping a hidden tableau card or moving from Waste.',
+      'Faster completions earn higher efficiency rank.',
+    ],
+  },
+  {
+    id: 'tarneeb',
+    seoPath: '/games/tarneeb',
+    titleAr: 'طرنيب بـ 5 نسخ عربية',
+    titleEn: 'Tarneeb (5 Regional Variants)',
+    subtitleAr: 'التقليدي · السوري 41 · المصري · الأردني · السعودي',
+    subtitleEn: 'Classic · Syrian 41 · Egyptian · Jordanian · Saudi',
+    playersLabelAr: '4 لاعبين (ضد الذكاء أو أونلاين)',
+    playersLabelEn: '4 Players (AI or Online)',
+    deckLabelAr: '52 ورقة بدون جوكر',
+    deckLabelEn: '52 Cards · No Jokers',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#f59e0b',
+    rulesAr: [
+      'اختر النسخة المطلوبة من القائمة المستقلة: التقليدي، السوري (41)، المصري، الأردني، أو السعودي.',
+      'كل نسخة تطبق قواعدها الفعلية في التوزيع، اتجاه اللعب، المزايدة، التدبيل/الكونترا، وحساب النقاط.',
+      'يجب متابعة النوع المطلوب في اللطشة دائماً، وعند عدم امتلاكه يمكنك لعب الطرنيب أو أي ورقة.',
+    ],
+    rulesEn: [
+      'Select your exact regional variant: Classic, Syrian 41, Egyptian, Jordanian, or Saudi.',
+      'Each variant enforces its true dealing order, bidding structure, doubling rules, and scoring.',
+      'Always follow the led suit when possible; play Trump or discard only when void.',
+    ],
+    scoringAr: [
+      'التقليدي والمصري والأردني والسعودي: بنظام الفريقين (الهدف 31 أو 61 حسب النسخة).',
+      'السوري (41): نقاط فردية لكل لاعب بعد طلبات 2–13 بمجموع 11+ والهدف 41.',
+    ],
+    scoringEn: [
+      'Classic, Egyptian, Jordanian & Saudi: 2-team partnership scoring (target 31 or 61).',
+      'Syrian (41): Individual 4-player scoring to 41 points with 11+ total bid rule.',
+    ],
+  },
+  {
+    id: 'syrian_trex',
+    seoPath: '/games/syrian-trex',
+    titleAr: 'تركس السورية',
+    titleEn: 'Syrian Trex',
+    subtitleAr: 'العقود الخمسة: لطوش، ديناري، بنات، شيخ الكبة، وتركس',
+    subtitleEn: 'Five Authentic Contracts: Lutoosh, Dinari, Banat, K♥ & Trex',
+    playersLabelAr: '4 لاعبين (ضد الذكاء أو أونلاين)',
+    playersLabelEn: '4 Players (AI or Online)',
+    deckLabelAr: '52 ورقة بدون جوكر',
+    deckLabelEn: '52 Cards · No Jokers',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#ef4444',
+    rulesAr: [
+      'أربع ممالك (لكل لاعب مملكة من 5 عقود). يبدأ حامل 7 الكبة (7♥) كأول ملك.',
+      'يختار الملك عقداً واحداً من العقود الخمسة دون تكرار داخل مملكته.',
+      'في العقود السلبية الأربعة: التزم بمتابعة النوع وتجنّب الأوراق المعاقب عليها.',
+      'في عقد تركس: نزّل الأولاد (J) وابنِ السلاسل صعوداً ونزولاً للتخلص من أوراقك أولاً.',
+    ],
+    rulesEn: [
+      'Four Kingdoms of 5 contracts each (20 hands total). Holder of 7♥ starts Kingdom 1 as King.',
+      'Each King chooses one unused contract per hand from the 5 contracts.',
+      'In negative contracts, follow suit strictly and avoid penalty cards or tricks.',
+      'In Trex contract, play Jacks first and shed ascending/descending ranks by suit.',
+    ],
+    scoringAr: [
+      'لطوش: -15/لطشة · ديناري: -10/♦ · بنات: -25/Q · شيخ الكبة: -75 (K♥).',
+      'تدبيل البنات أو شيخ الكبة يضاعف العقوبة على الآخذ ويمنح مكافأة للمدبّل.',
+      'تركس: +200 للأول، +150 للثاني، +100 للثالث، +50 للرابع.',
+    ],
+    scoringEn: [
+      'Lutoosh: -15/trick · Dinari: -10/♦ · Banat: -25/Q · K♥: -75.',
+      'Doubling Queens or K♥ doubles capture penalty and rewards the doubler if avoided.',
+      'Trex: +200 / +150 / +100 / +50 by finishing order.',
+    ],
+  },
+  {
+    id: 'blackjack',
+    seoPath: '/games/blackjack',
+    titleAr: 'بلاك جاك 21 (نقاط تدريبية)',
+    titleEn: 'Blackjack 21 (Virtual Points)',
+    subtitleAr: 'اسحب، توقّف، ضاعف أو قسّم الزوج ضد الموزّع — مجاني دون أي أموال',
+    subtitleEn: 'Hit, Stand, Double Down & Split against the Dealer — 100% virtual points',
+    playersLabelAr: '1 إلى 4 لاعبين على الطاولة',
+    playersLabelEn: '1–4 Table Seats',
+    deckLabelAr: 'حذاء 6 مجموعات (312 ورقة)',
+    deckLabelEn: '6-Deck Shoe (312 Cards)',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#22d3ee',
+    rulesAr: [
+      'هذه اللعبة للتسلية بنقاط تدريبية مجانية فقط ولا توجد أي أموال أو مراهنات حقيقية.',
+      'اقترب من مجموع 21 دون تجاوزه. الآص يُحسب 11 أو 1، والصور (J/Q/K) تُحسب 10.',
+      'يمكنك السحب (Hit)، التوقف (Stand)، مضاعفة النقاط (Double) على أول ورقتين، أو تقسيم الأزواج (Split).',
+      'الموزّع يسحب حتى يصل إلى 17 أو أكثر، والبلاك جاك الطبيعي يمنح 3:2.',
+    ],
+    rulesEn: [
+      'Uses free virtual practice points only — zero real money or real-world wagering.',
+      'Get closer to 21 than the Dealer without busting. Aces count as 11 or 1; face cards count 10.',
+      'Full options: Hit, Stand, Double Down on initial two cards, and Split matching pairs.',
+      'Dealer stands on all 17s; natural Blackjack pays 3:2 in practice points.',
+    ],
+    scoringAr: [
+      'بلاك جاك طبيعي (A + 10/صورة): عائد 3:2.',
+      'الفوز العادي: 1:1، والتعادل (Push) يعيد نقاط الجولة.',
+      'إعادة شحن مجانية تلقائية للنقاط إذا انخفض الرصيد.',
+    ],
+    scoringEn: [
+      'Natural Blackjack pays 3:2 virtual points.',
+      'Standard win pays 1:1; ties push and return your round stake.',
+      'Automatic free point refill ensures you are never locked out.',
+    ],
+  },
+  {
+    id: 'poker',
+    seoPath: '/games/poker',
+    titleAr: 'بوكر تكساس هولدم (نقاط افتراضية)',
+    titleEn: "Texas Hold'em Poker (Virtual Chips)",
+    subtitleAr: 'بطولة رقائق مجانية بالتحليل الكامل لليد ضد خصوم أذكياء أو أونلاين',
+    subtitleEn: 'Free tournament chips with full 7-card hand evaluation vs AI or online',
+    playersLabelAr: '2 إلى 4 لاعبين',
+    playersLabelEn: '2–4 Players',
+    deckLabelAr: '52 ورقة · تكساس هولدم',
+    deckLabelEn: '52 Cards · No-Limit Hold’em',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#a855f7',
+    rulesAr: [
+      'لعبة تكتيكية برقائق نقاط افتراضية مجانية 100% دون أي أموال حقيقية.',
+      'يحصل كل لاعب على ورقتين سريتين (مخفيتين تماماً عن البقية)، وتُكشف 5 أوراق مشتركة.',
+      'تشكّل أفضل 5 أوراق من أصل 7 وتفوز باليد الأقوى أو بانسحاب البقية.',
+      'جولات المزايدة: قبل الفلوب، الفلوب، التيرن، والريفر ثم الكشف.',
+    ],
+    rulesEn: [
+      'Pure strategy play with free virtual tournament chips — zero real-money gambling.',
+      'Each player receives 2 strictly private hole cards plus 5 shared community cards.',
+      'Combine your best 5-card hand across Pre-Flop, Flop, Turn, River, and Showdown.',
+      'Actions include Fold, Check, Call, Raise, and All-In with fair pot settlement.',
+    ],
+    scoringAr: [
+      'ترتيب الأيدي من رويال فلاش إلى البطاقة العليا مع مقارنة الكيكر بدقة.',
+      'تُكشف أوراق الخصوم عند الكشف النهائي فقط ولا تُرسل سرياً في اللعب الجماعي.',
+    ],
+    scoringEn: [
+      'Official hand ranking from Royal Flush down to High Card with exact kickers.',
+      'Hole cards remain strictly concealed on the server until Showdown.',
+    ],
+  },
+  {
+    id: 'hearts',
+    seoPath: '/games/hearts',
+    titleAr: 'لعبة القلوب',
+    titleEn: 'Hearts',
+    subtitleAr: 'تجنّب القلوب وبنت البستوني Q♠ أو اضرب القمر بـ 26 نقطة',
+    subtitleEn: 'Dodge penalty Hearts and the Queen of Spades — or Shoot the Moon',
+    playersLabelAr: '4 لاعبين (ضد الذكاء أو أونلاين)',
+    playersLabelEn: '4 Players (AI or Online)',
+    deckLabelAr: '52 ورقة بدون جوكر',
+    deckLabelEn: '52 Cards · No Jokers',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#f43f5e',
+    rulesAr: [
+      'في بداية كل جولة (عدا الرابعة) مرّر 3 أوراق: يسار ثم يمين ثم مقابل ثم دون تمرير.',
+      'يبدأ حامل ورقة 2 سباتي (2♣) اللطشة الأولى، ولا يجوز رمي القلوب أو Q♠ في أول لطشة.',
+      'لا يجوز بدء لطشة بورقة قلوب (♥) قبل كسر القلوب أو عند انعدام غيرها في يدك.',
+      'ضرب القمر: من يجمع جميع القلوب الـ 13 مع Q♠ يحصل على 0 ويأخذ البقية +26 نقطة.',
+    ],
+    rulesEn: [
+      'Pass 3 cards before tricks begin rotating Left → Right → Across → Hold.',
+      'Holder of 2♣ leads Trick 1. Hearts and Q♠ cannot be dumped on Trick 1.',
+      'Hearts cannot be led until broken by void discard (or if holding only Hearts).',
+      'Shoot the Moon: capturing all 13 Hearts + Q♠ scores 0 and adds +26 to opponents.',
+    ],
+    scoringAr: [
+      'كل ورقة قلوب (♥) = +1 نقطة · بنت البستوني (Q♠) = +13 نقطة.',
+      'تنتهي المباراة عند وصول أحد اللاعبين إلى 100 نقطة ويفوز صاحب أقل مجموع.',
+    ],
+    scoringEn: [
+      'Each Heart = +1 pt · Queen of Spades (Q♠) = +13 pts.',
+      'Match ends when any player reaches 100 points; lowest score wins.',
+    ],
+  },
+  {
+    id: 'crazy_eights',
+    seoPath: '/games/crazy_eights',
+    titleAr: 'الثمانيات المجنونة',
+    titleEn: 'Crazy Eights',
+    subtitleAr: 'طابق النوع أو الرقم وغيّر المسار بأوراق 8 البرّية',
+    subtitleEn: 'Match rank or suit and flip the table with Wild 8s',
+    playersLabelAr: '2 إلى 4 لاعبين',
+    playersLabelEn: '2–4 Players',
+    deckLabelAr: '52 ورقة بدون جوكر',
+    deckLabelEn: '52 Cards · No Jokers',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#38bdf8',
+    rulesAr: [
+      'تبدأ بـ 5 أوراق (أو 7 في اللعب الثنائي). طابق لون/نوع أو رقم الورقة الظاهرة.',
+      'الورقة رقم 8 برّية: يمكنك لعبها في أي وقت وتغيير النوع المطلوب فوراً.',
+      'إذا لم تجد ورقة صالحة اسحب من المخزون؛ وإذا نفد المخزون يُعاد خلط المكشوف تلقائياً.',
+      'أول من يفرغ يده يفوز بالجولة ويجمع نقاط أوراق خصومه المتبقية.',
+    ],
+    rulesEn: [
+      'Match either the active suit or rank on the discard pile.',
+      'All Eights (8) are wildcards — play anytime and declare the next active suit.',
+      'Draw from Stock if unable to play; empty Stock automatically reshuffles the discard pile.',
+      'First player to shed all cards wins the round and scores opponents’ remaining cards.',
+    ],
+    scoringAr: [
+      '8 = 50 نقطة · الصور (J/Q/K) = 10 نقاط · الآص (A) = 1 · الأرقام بقيمتها.',
+      'أول لاعب يصل إلى 100 نقطة يفوز بالمباراة.',
+    ],
+    scoringEn: [
+      '8 = 50 pts · Face cards = 10 pts · Ace = 1 pt · Number cards = face value.',
+      'First player to reach 100 total points wins the match.',
+    ],
+  },
+  {
+    id: 'hand',
+    seoPath: '/games/hand',
+    titleAr: 'هاند (الرامي العربي)',
+    titleEn: 'Hand Rummy',
+    subtitleAr: 'كوّن السيريات والبروكات من 14 ورقة وأغلق الهاند بضربة واحدة',
+    subtitleEn: 'Form clean Runs & Sets across 14 cards + Jokers and lay down a full Hand',
+    playersLabelAr: '4 لاعبين (ضد الذكاء أو أونلاين)',
+    playersLabelEn: '4 Players (AI or Online)',
+    deckLabelAr: 'مجموعتان + 4 جوكر (108 ورقة)',
+    deckLabelEn: '2 Decks + 4 Jokers (108 Cards)',
+    supportsOnline: true,
+    supportsBot: true,
+    accentHex: '#eab308',
+    rulesAr: [
+      '108 أوراق (مجموعتان + 4 جوكر). يبدأ اللاعبون بـ 14 ورقة و15 للموزّع/البادئ.',
+      'اسحب في دورك من المخزون أو خذ آخر ورقة مرمية، ثم ارمِ ورقة واحدة في النهاية.',
+      'كوّن تركيبات صالحة لجميع أوراقك الـ 14: سيري متسلسل من نفس النوع (3+ أوراق) أو بروك (3–4 أرقام متطابقة بأنواع مختلفة).',
+      'عند اكتمال كل الـ 14 ورقة، اضغط «فرش الهاند» مع تحديد ورقة الرمي الـ 15 للفوز بالجولة!',
+    ],
+    rulesEn: [
+      '108 cards (two decks + 4 Jokers). Players hold 14 cards and draw to 15 before discarding.',
+      'On your turn, draw from Stock or take the top Discard, then discard 1 card.',
+      'Organize all 14 cards into valid Runs (3+ suited consecutive) or Sets (3–4 same rank, distinct suits).',
+      'When all 14 remaining cards form valid melds, trigger "Lay Down Hand" with your discard!',
+    ],
+    scoringAr: [
+      'الفائز يسجّل -30 نقطة (-60 إذا أغلق مع جوكر مرمي).',
+      'الخاسرون تُجمع قيم أوراقهم المتبقية (الصور 10، الآص 10، الجوكر 25) وأقل مجموع يفوز.',
+    ],
+    scoringEn: [
+      'Round winner scores -30 points (-60 bonus if closing cleanly with Joker discard).',
+      'Opponents accumulate remaining card points; lowest cumulative score wins.',
+    ],
+  },
+];
+
+export const TARNEEB_VARIANT_BY_ID: Record<TarneebVariant, TarneebVariantInfo> =
+  Object.fromEntries(TARNEEB_VARIANTS.map((v) => [v.id, v])) as Record<
+    TarneebVariant,
+    TarneebVariantInfo
+  >;
+
+export const CARD_GAME_BY_ID: Record<CardGameId, CardGameCatalogItem> =
+  Object.fromEntries(CARD_GAMES_CATALOG.map((g) => [g.id, g])) as Record<
+    CardGameId,
+    CardGameCatalogItem
+  >;
+
+export function getSeoPathForCardGame(gameId: CardGameId, variant?: TarneebVariant): string {
+  if (gameId === 'tarneeb' && variant) {
+    return TARNEEB_VARIANT_BY_ID[variant]?.seoPath ?? '/games/tarneeb';
+  }
+  return CARD_GAME_BY_ID[gameId]?.seoPath ?? '/cards';
+}

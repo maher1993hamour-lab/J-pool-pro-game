@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-08HER7RW7M"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-08HER7RW7M');
+    </script>
+    <!-- End Google tag (gtag.js) -->
+    <script id="juzoor-cache-buster">
+      (function () {
+        var APP_VERSION = '2026.12.30.1';
+        var VERSION_KEY = 'juzoor_app_version';
+        var RELOAD_GUARD_KEY = 'juzoor_cache_reload_guard';
+
+        try {
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            return;
+          }
+
+          var savedVersion = null;
+          try {
+            savedVersion = window.localStorage.getItem(VERSION_KEY);
+          } catch (_) {
+            return;
+          }
+
+          if (savedVersion === APP_VERSION) {
+            return;
+          }
+
+          var reloadAttempted = null;
+          try {
+            reloadAttempted = window.sessionStorage.getItem(RELOAD_GUARD_KEY);
+          } catch (_) {}
+
+          if (reloadAttempted === APP_VERSION) {
+            try {
+              window.localStorage.setItem(VERSION_KEY, APP_VERSION);
+            } catch (_) {}
+            return;
+          }
+
+          var cleanupAndReload = function (shouldReload) {
+            var tasks = [];
+
+            if (
+              typeof navigator !== 'undefined' &&
+              'serviceWorker' in navigator &&
+              navigator.serviceWorker.getRegistrations
+            ) {
+              tasks.push(
+                navigator.serviceWorker
+                  .getRegistrations()
+                  .then(function (registrations) {
+                    return Promise.all(
+                      registrations.map(function (reg) {
+                        return reg.unregister();
+                      })
+                    );
+                  })
+                  .catch(function () {})
+              );
+            }
+
+            if (typeof caches !== 'undefined' && caches.keys) {
+              tasks.push(
+                caches
+                  .keys()
+                  .then(function (keys) {
+                    return Promise.all(
+                      keys.map(function (key) {
+                        return caches.delete(key);
+                      })
+                    );
+                  })
+                  .catch(function () {})
+              );
+            }
+
+            Promise.all(tasks)
+              .catch(function () {})
+              .then(function () {
+                try {
+                  window.localStorage.setItem(VERSION_KEY, APP_VERSION);
+                } catch (_) {}
+
+                if (!shouldReload) {
+                  return;
+                }
+
+                try {
+                  window.sessionStorage.setItem(RELOAD_GUARD_KEY, APP_VERSION);
+                } catch (_) {}
+
+                if (typeof fetch === 'function') {
+                  fetch(window.location.href, {cache: 'reload', credentials: 'same-origin'})
+                    .catch(function () {})
+                    .then(function () {
+                      window.location.reload();
+                    });
+                } else {
+                  window.location.reload();
+                }
+              });
+          };
+
+          if (savedVersion !== null) {
+            cleanupAndReload(true);
+            return;
+          }
+
+          var checks = [];
+          if (
+            typeof navigator !== 'undefined' &&
+            'serviceWorker' in navigator &&
+            navigator.serviceWorker.getRegistrations
+          ) {
+            checks.push(
+              navigator.serviceWorker
+                .getRegistrations()
+                .then(function (regs) {
+                  return Boolean(regs && regs.length > 0);
+                })
+                .catch(function () {
+                  return false;
+                })
+            );
+          }
+          if (typeof caches !== 'undefined' && caches.keys) {
+            checks.push(
+              caches
+                .keys()
+                .then(function (keys) {
+                  return Boolean(keys && keys.length > 0);
+                })
+                .catch(function () {
+                  return false;
+                })
+            );
+          }
+
+          if (checks.length === 0) {
+            try {
+              window.localStorage.setItem(VERSION_KEY, APP_VERSION);
+            } catch (_) {}
+            return;
+          }
+
+          Promise.all(checks)
+            .then(function (results) {
+              var hasLegacyCache = results.some(Boolean);
+              if (hasLegacyCache) {
+                cleanupAndReload(true);
+              } else {
+                try {
+                  window.localStorage.setItem(VERSION_KEY, APP_VERSION);
+                } catch (_) {}
+              }
+            })
+            .catch(function () {
+              try {
+                window.localStorage.setItem(VERSION_KEY, APP_VERSION);
+              } catch (_) {}
+            });
+
+          if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+            navigator.serviceWorker.addEventListener('message', function (event) {
+              if (event.data && (event.data.type === 'RELOAD_PAGE' || event.data === 'RELOAD_PAGE')) {
+                window.location.reload();
+              }
+            });
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <meta name="google-site-verification" content="fq19GZU35VwJQ12GmRed2XHYhGYrA83zRJDc9wg6Zkw" />
+    <title>J Pool Pro | Online 8-Ball, 9-Ball &amp; Trickshot Billiards</title>
+    <link rel="canonical" href="https://juzoorplay.com/games/pool" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="J Pool Pro" />
+    <meta
+      name="description"
+      content="Play J Pool Pro free in your browser. Features Royal Blue tournament felt, 60fps physics, ghost-ball laser aim, online rooms, smart AI, Blitz 60s, and 150 trick-shot stages."
+    />
+    <meta
+      name="keywords"
+      content="J Pool Pro, 8-Ball Pool, 9-Ball Pool, Online Billiards, Trickshot Pool, Free Browser Pool Game"
+    />
+    <meta property="og:title" content="J Pool Pro | Online 8-Ball, 9-Ball &amp; Trickshot Billiards" />
+    <meta
+      property="og:description"
+      content="Play J Pool Pro free in your browser. Features Royal Blue tournament felt, 60fps physics, ghost-ball laser aim, online rooms, smart AI, Blitz 60s, and 150 trick-shot stages."
+    />
+    <meta property="og:url" content="https://juzoorplay.com/games/pool" />
+    <meta property="og:site_name" content="J Pool Pro" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://juzoorplay.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="J Pool Pro | Online 8-Ball, 9-Ball &amp; Trickshot Billiards" />
+    <meta
+      name="twitter:description"
+      content="Play J Pool Pro free in your browser. Features Royal Blue tournament felt, 60fps physics, ghost-ball laser aim, online rooms, smart AI, Blitz 60s, and 150 trick-shot stages."
+    />
+    <meta name="twitter:image" content="https://juzoorplay.com/og-image.jpg" />
+    <meta name="theme-color" content="#0B1120" />
+    <script type="application/ld+json" id="juzoor-seo-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "J Pool Pro",
+        "url": "https://juzoorplay.com/games/pool",
+        "description": "Play J Pool Pro free in your browser. Features Royal Blue tournament felt, 60fps physics, ghost-ball laser aim, online rooms, smart AI, Blitz 60s, and 150 trick-shot stages.",
+        "genre": "Sports & Multiplayer Billiards",
+        "playMode": ["SinglePlayer", "MultiPlayer"],
+        "gamePlatform": ["Web Browser", "Mobile Browser", "Desktop Browser"],
+        "applicationCategory": "Game",
+        "operatingSystem": "All",
+        "inLanguage": ["en"]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <style id="juzoor-critical-css">
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: #070d1f;
+        color: #f1f5f9;
+        color-scheme: dark;
+        font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .juzoor-ssr-shell {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+        background-color: #070d1f;
+        color: #e2e8f0;
+        line-height: 1.75;
+      }
+      .juzoor-ssr-shell *, .juzoor-ssr-shell *::before, .juzoor-ssr-shell *::after {
+        box-sizing: border-box;
+      }
+      .juzoor-ssr-shell a, .juzoor-ssr-shell a:visited {
+        color: #7dd3fc;
+        text-decoration: none;
+      }
+      .juzoor-ssr-shell a:hover {
+        color: #f2ca7d;
+      }
+      .juzoor-ssr-shell ul, .juzoor-ssr-shell ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .juzoor-ssr-topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background-color: #0b142c;
+      }
+      .juzoor-ssr-brand {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #e6b35a !important;
+        letter-spacing: -0.01em;
+      }
+      .juzoor-ssr-topnav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .juzoor-ssr-topnav a {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        background-color: #0f1a36;
+        color: #e2e8f0 !important;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .juzoor-ssr-hero {
+        padding: 24px 20px;
+        margin-bottom: 18px;
+        border-radius: 20px;
+        border: 1px solid rgba(230, 179, 90, 0.28);
+        background: linear-gradient(135deg, #0b142c 0%, #0f1a36 100%);
+      }
+      .juzoor-ssr-hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.35rem, 3.2vw, 2rem);
+        font-weight: 700;
+        line-height: 1.35;
+        color: #f8fafc;
+      }
+      .juzoor-ssr-hero p {
+        margin: 0 0 8px;
+        font-size: 0.9375rem;
+        color: #cbd5e1;
+      }
+      .juzoor-ssr-hero .juzoor-ssr-en {
+        margin: 0;
+        font-size: 0.8125rem;
+        color: #9fb0c9;
+      }
+      .juzoor-ssr-card {
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background-color: #0b142c;
+      }
+      .juzoor-ssr-card h2 {
+        margin: 0 0 12px;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        color: #f2ca7d;
+      }
+      .juzoor-ssr-card h3 {
+        margin: 12px 0 4px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: #f8fafc;
+      }
+      .juzoor-ssr-card p {
+        margin: 0 0 8px;
+        font-size: 0.875rem;
+        color: #cbd5e1;
+      }
+      .juzoor-ssr-list {
+        display: grid;
+        gap: 8px;
+      }
+      .juzoor-ssr-list li {
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        background-color: #0f1a36;
+        font-size: 0.875rem;
+        color: #cbd5e1;
+      }
+      .juzoor-ssr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      .juzoor-ssr-grid li a {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background-color: #0f1a36;
+        color: #e2e8f0 !important;
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+      .juzoor-ssr-footer {
+        margin-top: 20px;
+        padding: 14px 16px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        text-align: center;
+        font-size: 0.8125rem;
+        color: #9fb0c9;
+      }
+      .juzoor-ssr-footer a {
+        display: inline-block;
+        margin: 2px 6px;
+        color: #9fb0c9 !important;
+      }
+      @keyframes juzoorSpin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body class="bg-[#070D1F] text-[#F1F5F9] antialiased selection:bg-[#38BDF8]/25 selection:text-[#F8FAFC]">
+    <div id="root">
+      <div id="juzoor-inline-splash" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background-color:#070d1f;color:#f8fafc;font-family:'IBM Plex Sans Arabic','Plus Jakarta Sans',system-ui,sans-serif;transition:opacity 350ms ease-out, visibility 350ms ease-out;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <svg width="38" height="34" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 10px rgba(245,158,11,0.45));">
+            <path d="M4.5 23.5L2.5 8.5L10.5 14.5L18 4.5L25.5 14.5L33.5 8.5L31.5 23.5H4.5Z" fill="url(#juzoorCrownGradSplash)" stroke="#FBBF24" stroke-width="1.4" stroke-linejoin="round"/>
+            <rect x="5" y="25.5" width="26" height="3.2" rx="1.6" fill="#F59E0B"/>
+            <circle cx="2.5" cy="7" r="2" fill="#FBBF24"/>
+            <circle cx="18" cy="3.5" r="2.2" fill="#FDE68A"/>
+            <circle cx="33.5" cy="7" r="2" fill="#FBBF24"/>
+            <defs>
+              <linearGradient id="juzoorCrownGradSplash" x1="18" y1="4.5" x2="18" y2="23.5" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FCD34D"/>
+                <stop offset="0.55" stop-color="#F59E0B"/>
+                <stop offset="1" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span style="font-size:1.4rem;font-weight:900;letter-spacing:-0.02em;">
+            <span style="color:#F59E0B;">J POOL</span> <span style="color:#38BDF8;">PRO</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+          <div style="width:20px;height:20px;border:2px solid rgba(148,163,184,0.3);border-top-color:#f59e0b;border-radius:50%;animation:juzoorSpin 750ms linear infinite;"></div>
+          <span style="font-size:0.85rem;font-weight:700;color:#cbd5e1;letter-spacing:0.02em;">Loading J Pool Pro...</span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

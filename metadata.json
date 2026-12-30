@@ -1,0 +1,8 @@
+{
+  "name": "J pool pro",
+  "description": "Rooted in Knowledge .. Horizons of the Future. Bilingual Arabic (RTL) and English (LTR) AI platform featuring Smart Assistant, Document Summary, Vector Logo Studio, Translator, Voiceover, Career Suite, and Study Maker powered by Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
